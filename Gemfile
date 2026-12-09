@@ -28,7 +28,7 @@ gem "bootsnap", require: false
 gem "kamal", require: false
 gem "thruster", require: false
 #Active Storage
-gem "image_processing", "~> 1.2"
+gem "image_processing", "~> 2.3"
 #Environment variables
 gem "dotenv-rails"
 #Production database
