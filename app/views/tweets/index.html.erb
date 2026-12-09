@@ -1,0 +1,56 @@
+<h1>MY HIBI</h1>
+<h3>一覧ページ</h3>
+<%= link_to "新規投稿へ", new_tweet_path %>
+
+<% if user_signed_in? %>
+  <%= link_to "マイページへ", user_path(current_user.id) %>
+<% end %>
+
+<%= month_calendar(attribute: :start_time, events: @tweets) do |date, tweets| %>
+
+  <%= link_to date.day, new_tweet_path(start_time: date) %>
+
+  <% tweets.each do |tweet| %>
+    <div>
+      <%= link_to tweet.title, tweet_path(tweet) %>
+    </div>
+  <% end %>
+
+<% end %>
+
+<div class="tweets-container">
+  <% @tweets.each do |t| %>
+  <%= link_to t.user.name, user_path(t.user.id) %> 
+    <div class="tweet">
+      <%= t.user.email %>
+      <%= t.title %>
+      <%= t.about %>
+      <%= t.start_time %> 
+    <div>
+    <h2>総合評価：
+    <span class="star-rating">
+      <span class="star-rating-front" style="width: <%= getPercent(t.overall) %>%;">★★★★★</span>
+      <span class="star-rating-back">★★★★★</span>
+    </span> 
+    </h2>
+    </div>
+
+      <%= link_to "編集する", edit_tweet_path(t.id) %>
+      <%= button_to "削除する", tweet_path(t.id), method: :delete %>  
+      <%= link_to "詳細へ", tweet_path(t.id) %> 
+
+    </div>
+<% end %>
+
+</div>
+<%= form_tag({controller:"tweets",action:"index"}, method: :get) do %>
+    <% Tag.all.each do |t| %>
+        <li><%= check_box :tag_ids, t.name %><%= t.name %></li>
+    <% end %>
+    <%= submit_tag '検索' %>
+<% end %>
+
+<%= form_tag({controller:"tweets",action:"index"}, method: :get) do %>
+    <%= text_field_tag :tag %>
+    <%= submit_tag 'タグを追加' %>
+<% end %>
