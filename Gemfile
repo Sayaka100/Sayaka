@@ -1,6 +1,6 @@
 source "https://rubygems.org"
 
-gem "json", "< 3"
+gem "json", "< 4"
 gem "simple_calendar"
 gem "devise"
 
