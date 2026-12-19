@@ -1,13 +1,14 @@
-<h1>HIBI</h1>
-<h3>新規投稿ページ</h3>
-<%= form_for @tweet do |f| %>
+<div class="post-container">
+ <h3>MY HiBi</h3>
+ <h4>新規投稿ページ</h4>
+ <%= form_for @tweet do |f| %>
   <div class="field">
-    <%= f.label :タイトル %>
+    <%= f.label :タイトル %><br>
     <%= f.text_field :title, :size => 30 %>
   </div>
 
   <div class="field">
-    <%= f.label :メモ  %>
+    <%= f.label :メモ  %><br>
     <%= f.text_area :about, :size => "30x2" %>
   </div>
 
@@ -45,6 +46,6 @@
             </div>
         <% end %>
   </div>
-<% end %>
-
-<%= link_to "一覧に戻る", tweets_path %>
+ <% end %>
+ <%= link_to "一覧に戻る", tweets_path %>
+</div>

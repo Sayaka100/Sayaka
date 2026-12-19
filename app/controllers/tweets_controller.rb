@@ -3,22 +3,29 @@ class TweetsController < ApplicationController
    before_action :authenticate_user!, only: [:new, :create]
   
     def index
-    @tweets = Tweet.all
 
-    if params[:tag_ids]
+    if params[:tag_ids].present? && params[:tag_ids].values.include?("1")
       @tweets = []
-      params[:tag_ids].each do |key, value|      
+      params[:tag_ids].each do |key, value|
         @tweets += Tag.find_by(name: key).tweets if value == "1"
       end
       @tweets.uniq!
-    end
+   
+    elsif user_signed_in?
+      @tweets = current_user.tweets
     
+    else
+      @tweets = Tweet.none
+    end
+
     if params[:tag]
       Tag.create(name: params[:tag])
     end
-     
+    start_date = params.fetch(:start_date, Date.today).to_date
+    @tweets = @tweets.select { |t| t.start_time.present? && start_date.all_month.cover?(t.start_time.to_date) }
+
   end
- 
+   
  
   def new
     @tweet = Tweet.new(start_time: params[:start_time])

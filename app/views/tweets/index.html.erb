@@ -1,12 +1,13 @@
-<h1>MY HIBI</h1>
-<h3>一覧ページ</h3>
-<%= link_to "新規投稿へ", new_tweet_path %>
 
-<% if user_signed_in? %>
-  <%= link_to "マイページへ", user_path(current_user.id) %>
-<% end %>
+ <h2>MY HiBi</h2>
+ <h4>一覧ページ</h4>
+ <%= link_to "新規投稿", new_tweet_path, class:"new-post-link" %>
 
-<%= month_calendar(attribute: :start_time, events: @tweets) do |date, tweets| %>
+ <% if user_signed_in? %>
+  <%= link_to "マイページへ", user_path(current_user.id), class:"new-post-link" %>
+ <% end %>
+<div class="calendar-and-tweets">
+ <%= month_calendar(attribute: :start_time, events: @tweets) do |date, tweets| %>
 
   <%= link_to date.day, new_tweet_path(start_time: date) %>
 
@@ -16,41 +17,55 @@
     </div>
   <% end %>
 
-<% end %>
+ <% end %>
 
-<div class="tweets-container">
-  <% @tweets.each do |t| %>
-  <%= link_to t.user.name, user_path(t.user.id) %> 
-    <div class="tweet">
-      <%= t.user.email %>
-      <%= t.title %>
-      <%= t.about %>
-      <%= t.start_time %> 
-    <div>
-    <h2>総合評価：
-    <span class="star-rating">
-      <span class="star-rating-front" style="width: <%= getPercent(t.overall) %>%;">★★★★★</span>
-      <span class="star-rating-back">★★★★★</span>
-    </span> 
-    </h2>
-    </div>
 
-      <%= link_to "編集する", edit_tweet_path(t.id) %>
-      <%= button_to "削除する", tweet_path(t.id), method: :delete %>  
-      <%= link_to "詳細へ", tweet_path(t.id) %> 
+ <div class="tweets-container">
+   <% @tweets.each do |t| %>
+   <%= link_to t.user.name, user_path(t.user.id) %> 
+     <div class="tweet">
+       
+       <div><%= t.title %></div>
+       <div><%= safe_join(t.about.to_s.split("\n"), tag(:br)) %></div>
+       <div><%= t.start_time %></div>
+     <div>
+     <h5>総合評価：
+     <span class="star-rating">
+       <span class="star-rating-front" style="width: <%= getPercent(t.overall) %>%;">★★★★★</span>
+       <span class="star-rating-back">★★★★★</span>
+     </span> 
+     </h5>
+     </div>
 
-    </div>
-<% end %>
+       <%= link_to "詳細へ", tweet_path(t.id) %> 
+       <%= link_to "編集する", edit_tweet_path(t.id) %>
+       <%= button_to "削除する", tweet_path(t.id), method: :delete %>  
+       
+
+     </div>
+   <% end %>
+ </div>
 
 </div>
-<%= form_tag({controller:"tweets",action:"index"}, method: :get) do %>
+
+<div class="tag-search-area">
+ <%= form_tag({controller:"tweets",action:"index"}, method: :get) do %>
+   <ul class="tag-list">
     <% Tag.all.each do |t| %>
         <li><%= check_box :tag_ids, t.name %><%= t.name %></li>
     <% end %>
-    <%= submit_tag '検索' %>
-<% end %>
+   </ul>
 
-<%= form_tag({controller:"tweets",action:"index"}, method: :get) do %>
+   <div class="search-btn-area">
+    <%= submit_tag '検索' %>
+   </div>
+ <% end %>
+ 
+<div class="add-tag-area">
+ <%= form_tag({controller:"tweets",action:"index"}, method: :get) do %>
     <%= text_field_tag :tag %>
     <%= submit_tag 'タグを追加' %>
-<% end %>
+ <% end %>
+ </div>
+</div>
+

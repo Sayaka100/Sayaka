@@ -8,6 +8,7 @@ gem "rails", "~> 8.1.4"
 gem "propshaft"
 #Database
 gem "sqlite3", ">= 2.1"
+gem "pg"
 # Web server
 gem "puma", ">= 5.0"
 #JavaScript
@@ -32,9 +33,6 @@ gem "image_processing", "~> 1.2"
 #Environment variables
 gem "dotenv-rails"
 #Production database
-group :production do
- gem "pg"
-end
 #Development and test
  group :development, :test do
  gem "debug", platforms: %i[mri windows], require: "debug/prelude"

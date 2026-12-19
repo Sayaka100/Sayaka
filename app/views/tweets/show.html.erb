@@ -1,13 +1,16 @@
-<h1>HIBI はいびぃ</h1>
-<h3>Tweet詳細</h3>
+<h3>MY HiBi</h3>
+<h4>投稿詳細</h4>
 <div class="tweet">
   <p><%= @tweet.about %></p>
   <p><%= @tweet.created_at %></p>
-</div>
 
-<% @tweet.tags.each do |tag| %>
+     
+  
+  <% @tweet.tags.each do |tag| %>
     <span><%= tag.name %></span>
-<% end %>
+  <% end %>
+</div>
+    
 
-<%= link_to "編集する", edit_tweet_path(@tweet.id) %>
-<%= link_to "Tweet一覧に戻る", tweets_path %>
+<%= link_to "編集する", edit_tweet_path(@tweet.id), class: "show-link" %>
+<%= link_to "Tweet一覧に戻る", tweets_path, class: "show-link" %>
